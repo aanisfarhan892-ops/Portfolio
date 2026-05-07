@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<button onclick="toggleTheme()" class="theme-btn">🌙
+    <script>
+function toggleTheme(){
+    document.body.classList.toggle("light-mode");
+}
+</script>
+<h1>I'm <span id="typing"></span>
+    <script>
+let text = "Aanis Farhan | Web Developer | AI Builder";
+let i=0;
+
+function type(){
+    if(i < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type,100);
+    }
+}
+type();
+</script>
+</h1>
+</button>
+
+<title>Futuristic Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Animated Background */
+
+body::before{
+    content:'';
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#00f0ff;
+    filter:blur(180px);
+    top:-150px;
+    left:-150px;
+    opacity:0.2;
+    animation:move1 8s infinite alternate;
+    z-index:-1;
+}
+
+body::after{
+    content:'';
+    position:fixed;
+    width:400px;
+    height:400px;
+    background:#7b2fff;
+    filter:blur(180px);
+    bottom:-150px;
+    right:-150px;
+    opacity:0.2;
+    animation:move2 10s infinite alternate;
+    z-index:-1;
+}
+.theme-btn{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.2);
+    color:white;
+    padding:8px 12px;
+    border-radius:10px;
+    cursor:pointer;
+}
+.light-mode{
+    background:white;
+    color:black;
+}
+.bar{
+    width:100%;
+    height:10px;
+    background:#1e293b;
+    border-radius:20px;
+    margin-top:10px;
+    overflow:hidden;
+}
+.bar div{
+    height:100%;
+    background:linear-gradient(45deg,#00f0ff,#7b2fff);
+}
+@keyframes move1{
+    100%{
+        transform:translate(100px,80px);
+    }
+}
+
+@keyframes move2{
+    100%{
+        transform:translate(-120px,-90px);
+    }
+}
+
+/* Navbar */
+
+header{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,0.05);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:#00f0ff;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    margin-left:30px;
+    transition:0.3s;
+    position:relative;
+}
+
+nav a::after{
+    content:'';
+    position:absolute;
+    width:0%;
+    height:2px;
+    background:#00f0ff;
+    left:0;
+    bottom:-5px;
+    transition:0.3s;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+nav a:hover{
+    color:#00f0ff;
+}
+
+/* Hero */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:100px 20px;
+}
+
+.hero-content{
+    animation:fadeUp 1.5s ease;
+}
+
+.hero h1{
+    font-size:70px;
+    margin-bottom:20px;
+    line-height:1.1;
+}
+
+.hero h1 span{
+    background:linear-gradient(to right,#00f0ff,#7b2fff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+    color:#cbd5e1;
+    margin-bottom:35px;
+    font-size:18px;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Buttons */
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:14px 32px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.btn-primary{
+    background:linear-gradient(45deg,#00f0ff,#7b2fff);
+    color:white;
+}
+
+.btn-secondary{
+    border:1px solid rgba(255,255,255,0.2);
+    color:white;
+    backdrop-filter:blur(10px);
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 25px rgba(0,240,255,0.4);
+}
+
+/* Sections */
+
+section{
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:45px;
+    margin-bottom:60px;
+    background:linear-gradient(to right,#00f0ff,#7b2fff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* About */
+
+.about-box{
+    background:rgba(255,255,255,0.05);
+    padding:40px;
+    border-radius:25px;
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.08);
+    transition:0.4s;
+}
+
+.about-box:hover{
+    transform:translateY(-8px);
+}
+
+/* Skills */
+
+.skills-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:25px;
+}
+
+.skill{
+    background:rgba(255,255,255,0.05);
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    transition:0.4s;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.skill:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 0 30px rgba(0,240,255,0.2);
+}
+
+.skill h3{
+    margin-top:15px;
+}
+
+/* Projects */
+
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.project-card{
+    background:rgba(255,255,255,0.05);
+    padding:30px;
+    border-radius:25px;
+    backdrop-filter:blur(15px);
+    transition:0.4s;
+    border:1px solid rgba(255,255,255,0.08);
+    position:relative;
+    overflow:hidden;
+}
+
+.project-card::before{
+    content:'';
+    position:absolute;
+    width:150px;
+    height:150px;
+    background:#00f0ff;
+    filter:blur(100px);
+    top:-50px;
+    right:-50px;
+    opacity:0.2;
+}
+
+.project-card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 0 40px rgba(0,240,255,0.2);
+}
+
+.project-card h3{
+    margin-bottom:15px;
+}
+
+/* Contact */
+
+.contact-box{
+    text-align:center;
+    background:rgba(255,255,255,0.05);
+    padding:50px;
+    border-radius:25px;
+    backdrop-filter:blur(15px);
+}
+
+.contact-box p{
+    margin:10px 0;
+}
+
+/* Footer */
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#94a3b8;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav a{
+        margin:0 10px;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .section-title{
+        font-size:35px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">AF.DEV</div>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Hi, I'm <span>Aanis Farhan</span>
+        </h1>
+
+        <p>
+            I'm Web Developer creating modern websites,
+            AI systems, games, and next-generation digital experiences.
+        </p>
+
+        <div class="buttons">
+
+            <a href="#projects" class="btn btn-primary">
+                View Projects
+            </a>
+
+            <a href="#contact" class="btn btn-secondary">
+                Contact Me
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about-box">
+
+        <p>
+            I am a passionate developer interested in futuristic technologies,
+            AI assistants, game development, robotics, and modern UI/UX design.
+            I build responsive and professional websites using HTML, CSS,
+            JavaScript, Flutter, Python, and C++.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <h2 class="section-title">Skills</h2>
+
+    <div class="skills-container">
+
+    <div class="skill">
+        <h3>HTML</h3>
+            <div class="bar"><div style="width:90%"></div></div>
+        </div>
+
+        <div class="skill">
+            <h3>CSS</h3>
+        </div>
+
+        <div class="skill">
+            <h3>JavaScript</h3>
+        </div>
+
+        <div class="skill">
+            <h3>Python</h3>
+        </div>
+
+        <div class="skill">
+            <h3>Flutter</h3>
+        </div>
+
+        <div class="skill">
+            <h3>C++</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+    <h2 class="section-title">Projects</h2>
+
+    <div class="projects">
+
+        <div class="project-card">
+            <h3>Jarvis AI Assistant</h3>
+            <p>
+                AI-powered futuristic PC assistant with voice control,
+                automation, and multilingual communication.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <h3>TikTok Clone</h3>
+            <p>
+                Modern social media application with live streaming,
+                short videos, and futuristic UI.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <h3>Open World Crime Game</h3>
+            <p>
+                GTA-style Android game with immersive world,
+                missions, and advanced gameplay mechanics.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <h2 class="section-title">Contact</h2>
+
+    <div class="contact-box">
+
+        <p>Email: aanis.farhan22@gmail.com</p>
+        <p>Instagram: @itx.afeditor.02</p>
+        <p>GitHub: github.com/aanisfarhan892-ops/p>
+
+    </div>
+
+</section>
+         
+<!-- REVIEWS -->
+
+<section id="reviews">
+
+    <h2 class="section-title">Reviews & Feedback</h2>
+
+    <div class="contact-box">
+
+        <input type="text" id="name" placeholder="Your Name"
+            style="width:100%;padding:12px;margin-bottom:10px;border-radius:10px;border:none;outline:none;">
+
+        <textarea id="message" placeholder="Write your feedback..."
+            style="width:100%;padding:12px;height:100px;border-radius:10px;border:none;outline:none;"></textarea>
+
+        <button onclick="addReview()"
+            style="margin-top:15px;padding:12px 25px;border:none;border-radius:30px;background:linear-gradient(45deg,#00f0ff,#7b2fff);color:white;font-weight:bold;cursor:pointer;">
+            Submit Review
+        </button>
+
+    </div>
+
+    <div id="reviewList" style="margin-top:40px;display:grid;gap:20px;"></div>
+
+</section>
+<footer>
+    © 2026 AF.DEV | All Rights Reserved
+</footer>
+
+</body>
+</html>
